@@ -45,6 +45,16 @@ jobs:
             use-snapshot-corpus: true
           - name: canonicalize
             use-snapshot-corpus: true
+          # These generate Roc programs from arbitrary input bytes, so they
+          # start from a one-byte seed instead of Roc source.
+          - name: format
+            use-snapshot-corpus: false
+          - name: typecheck
+            use-snapshot-corpus: false
+          - name: build
+            use-snapshot-corpus: false
+          - name: build-errors
+            use-snapshot-corpus: false
       fail-fast: false
     env:
       # Updating the version is a trick to help deal with some github cache issues
@@ -114,13 +124,11 @@ jobs:
           key: ${{ env.cache-key }}
           path: corpus
 
-      # No matter what we reload examples from the repo.
-      # They might get pruned, but we want to make sure we don't miss any new examples.
-      - name: copy over initial corpus
+      - name: generate initial corpus - seed
         if: ${{ !matrix.fuzzer.use-snapshot-corpus }}
         run: |
           mkdir -p corpus/
-          cp roc/src/fuzz-corpus/${{ matrix.fuzzer.name }}/* corpus/
+          printf '\0' > corpus/seed
 
       - name: generate initial corpus - mkdir
         if: ${{ matrix.fuzzer.use-snapshot-corpus }}
