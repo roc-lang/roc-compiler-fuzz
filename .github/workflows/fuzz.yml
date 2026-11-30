@@ -86,6 +86,12 @@ jobs:
           sudo apt install -y afl++
           afl-fuzz --version
 
+      # The canonicalize, typecheck, build and build-errors fuzzers compile the
+      # whole compiler; building fuzz-canonicalize peaks at about 16 GiB RSS,
+      # more than the runner's RAM.
+      - name: enlarge swap
+        uses: ./roc-compiler-fuzz/.github/actions/enlarge-linux-swap
+
       # Zig instruments the fuzzer itself (trace-pc-guard) and roc's build links
       # it against the system AFL++ runtime (afl-compiler-rt.o). That runtime is
       # built against glibc, hence the gnu target. afl-cc is not involved, so
