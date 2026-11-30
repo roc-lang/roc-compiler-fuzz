@@ -86,43 +86,20 @@ jobs:
           sudo apt install -y afl++
           afl-fuzz --version
 
-      - name: build roc fuzzer (base) - clean cache
-        run: |
-          cd roc
-          rm -rf .zig-cache zig-out $ZIG_LOCAL_CACHE_DIR
-
-      - name: build roc fuzzer (base)
-        env:
-          AFL_CC_COMPILER: LTO
+      # Zig instruments the fuzzer itself (trace-pc-guard) and roc's build links
+      # it against the system AFL++ runtime (afl-compiler-rt.o). That runtime is
+      # built against glibc, hence the gnu target. afl-cc is not involved, so
+      # there is no separate cmplog build: it would be the same binary.
+      - name: build roc fuzzer
         uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
         with:
-          command: "cd roc && zig build -Dfuzz -Doptimize=ReleaseSafe -Dtarget=native-native -Dsystem-afl ${{ env.fuzzer-step }}"
+          command: "cd roc && zig build -j1 -Dfuzz -Doptimize=ReleaseSafe -Dtarget=native-native-gnu -Dsystem-afl ${{ env.fuzzer-step }}"
           error_string_contains: "build.zig.zon"
           retry_count: 3
 
-      - name: build roc fuzzer (base) - move artifact
+      - name: build roc fuzzer - move artifact
         run: |
           mv roc/zig-out/bin/${{ env.fuzzer-exe }} ./${{ env.fuzzer-exe }}.afl
-
-      # cmplog enables extracting comparision info to get better fuzz results.
-      - name: build roc fuzzer (cmplog) - clean cache
-        run: |
-          cd roc
-          rm -rf .zig-cache zig-out $ZIG_LOCAL_CACHE_DIR
-
-      - name: build roc fuzzer (cmplog)
-        env:
-          AFL_LLVM_CMPLOG: 1
-          AFL_CC_COMPILER: LTO
-        uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
-        with:
-          command: "cd roc && zig build -Dfuzz -Doptimize=ReleaseSafe -Dtarget=native-native -Dsystem-afl ${{ env.fuzzer-step }}"
-          error_string_contains: "build.zig.zon"
-          retry_count: 3
-
-      - name: build roc fuzzer (cmplog) - move artifact
-        run: |
-          mv roc/zig-out/bin/${{ env.fuzzer-exe }} ./${{ env.fuzzer-exe }}.cmplog
 
       - name: load cached corpus
         id: restore-cache-corpus
@@ -199,8 +176,6 @@ jobs:
               -o fuzz-out/ \
               -V ${{ env.fuzz-time }} \
               -M main \
-              -c ./${{ env.fuzzer-exe }}.cmplog \
-              -l 2AT \
               -p explore \
               -t 1000+ \
               -m 3500 \
@@ -213,7 +188,6 @@ jobs:
               -V ${{ env.fuzz-time }} \
               -S s1 \
               -p fast \
-              -c ./${{ env.fuzzer-exe }}.cmplog \
               -t 1000+ \
               -m 3500 \
               -- ./${{ env.fuzzer-exe }}.afl &
