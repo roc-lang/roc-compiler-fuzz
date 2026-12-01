@@ -354,7 +354,7 @@ pub fn main(init: std.process.Init) !void {
         try html_writer.interface.print(
             \\  <tr>
             \\    <td><a href="https://github.com/roc-lang/roc/tree/{s}">{s}</a>{s}</td>
-            \\    <td><a href="https://github.com/roc-lang/roc/blob/{s}/src/fuzz-{s}.zig">{s}</a></td>
+            \\    <td><a href="https://github.com/roc-lang/roc/blob/{s}/test/fuzzing/fuzz-{s}.zig">{s}</a></td>
             \\    <td>{s}</td>
             \\    <td><time data-timestamp="{}"><!-- Will be replaced by javascript on load --></time></td>
             \\    <td>{s}</td>

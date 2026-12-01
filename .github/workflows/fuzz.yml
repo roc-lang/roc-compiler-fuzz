@@ -45,6 +45,16 @@ jobs:
             use-snapshot-corpus: true
           - name: canonicalize
             use-snapshot-corpus: true
+          # These generate Roc programs from arbitrary input bytes, so they
+          # start from a one-byte seed instead of Roc source.
+          - name: format
+            use-snapshot-corpus: false
+          - name: typecheck
+            use-snapshot-corpus: false
+          - name: build
+            use-snapshot-corpus: false
+          - name: build-errors
+            use-snapshot-corpus: false
       fail-fast: false
     env:
       # Updating the version is a trick to help deal with some github cache issues
@@ -75,9 +85,10 @@ jobs:
           ref: ${{ env.roc-branch }}
 
       - name: install zig
-        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # ratchet:mlugg/setup-zig@v2
+        uses: xyzzylabs/setup-zig@09d85d9dbb73308882e7a26e61a8f706eed40df1 # ratchet:xyzzylabs/setup-zig@v1.0.2
         with:
-          version: 0.16.0
+          version: 0.17.1
+          use-cache: false
 
       - name: install afl++
         run: |
@@ -85,43 +96,26 @@ jobs:
           sudo apt install -y afl++
           afl-fuzz --version
 
-      - name: build roc fuzzer (base) - clean cache
-        run: |
-          cd roc
-          rm -rf .zig-cache zig-out $ZIG_LOCAL_CACHE_DIR
+      # The canonicalize, typecheck, build and build-errors fuzzers compile the
+      # whole compiler; building fuzz-canonicalize peaks at about 16 GiB RSS,
+      # more than the runner's RAM.
+      - name: enlarge swap
+        uses: ./roc-compiler-fuzz/.github/actions/enlarge-linux-swap
 
-      - name: build roc fuzzer (base)
-        env:
-          AFL_CC_COMPILER: LTO
+      # Zig instruments the fuzzer itself (trace-pc-guard) and roc's build links
+      # it against the system AFL++ runtime (afl-compiler-rt.o). That runtime is
+      # built against glibc, hence the gnu target. afl-cc is not involved, so
+      # there is no separate cmplog build: it would be the same binary.
+      - name: build roc fuzzer
         uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
         with:
-          command: "cd roc && zig build -Dfuzz -Doptimize=ReleaseSafe -Dtarget=native-native -Dsystem-afl ${{ env.fuzzer-step }}"
+          command: "cd roc && zig build -j1 -Dfuzz -Doptimize=ReleaseSafe -Dtarget=native-native-gnu -Dsystem-afl ${{ env.fuzzer-step }}"
           error_string_contains: "build.zig.zon"
           retry_count: 3
 
-      - name: build roc fuzzer (base) - move artifact
+      - name: build roc fuzzer - move artifact
         run: |
           mv roc/zig-out/bin/${{ env.fuzzer-exe }} ./${{ env.fuzzer-exe }}.afl
-
-      # cmplog enables extracting comparision info to get better fuzz results.
-      - name: build roc fuzzer (cmplog) - clean cache
-        run: |
-          cd roc
-          rm -rf .zig-cache zig-out $ZIG_LOCAL_CACHE_DIR
-
-      - name: build roc fuzzer (cmplog)
-        env:
-          AFL_LLVM_CMPLOG: 1
-          AFL_CC_COMPILER: LTO
-        uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
-        with:
-          command: "cd roc && zig build -Dfuzz -Doptimize=ReleaseSafe -Dtarget=native-native -Dsystem-afl ${{ env.fuzzer-step }}"
-          error_string_contains: "build.zig.zon"
-          retry_count: 3
-
-      - name: build roc fuzzer (cmplog) - move artifact
-        run: |
-          mv roc/zig-out/bin/${{ env.fuzzer-exe }} ./${{ env.fuzzer-exe }}.cmplog
 
       - name: load cached corpus
         id: restore-cache-corpus
@@ -130,13 +124,11 @@ jobs:
           key: ${{ env.cache-key }}
           path: corpus
 
-      # No matter what we reload examples from the repo.
-      # They might get pruned, but we want to make sure we don't miss any new examples.
-      - name: copy over initial corpus
+      - name: generate initial corpus - seed
         if: ${{ !matrix.fuzzer.use-snapshot-corpus }}
         run: |
           mkdir -p corpus/
-          cp roc/src/fuzz-corpus/${{ matrix.fuzzer.name }}/* corpus/
+          printf '\0' > corpus/seed
 
       - name: generate initial corpus - mkdir
         if: ${{ matrix.fuzzer.use-snapshot-corpus }}
@@ -198,8 +190,6 @@ jobs:
               -o fuzz-out/ \
               -V ${{ env.fuzz-time }} \
               -M main \
-              -c ./${{ env.fuzzer-exe }}.cmplog \
-              -l 2AT \
               -p explore \
               -t 1000+ \
               -m 3500 \
@@ -212,7 +202,6 @@ jobs:
               -V ${{ env.fuzz-time }} \
               -S s1 \
               -p fast \
-              -c ./${{ env.fuzzer-exe }}.cmplog \
               -t 1000+ \
               -m 3500 \
               -- ./${{ env.fuzzer-exe }}.afl &
@@ -441,9 +430,10 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
 
       - name: install zig
-        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # ratchet:mlugg/setup-zig@v2
+        uses: xyzzylabs/setup-zig@09d85d9dbb73308882e7a26e61a8f706eed40df1 # ratchet:xyzzylabs/setup-zig@v1.0.2
         with:
-          version: 0.16.0
+          version: 0.17.1
+          use-cache: false
 
       - name: generate site - git pull
         run: git pull
