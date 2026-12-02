@@ -20,6 +20,13 @@ total_execs: u64,
 kind: Kind,
 // Only set on actual failure.
 encoded_failure: []const u8,
+// Distinct crash signatures (normalized panic message plus top stack frames)
+// among the run's minimized crashes, from scripts/fuzz_triage.py. Zero when
+// the run had no crashes or predates triage.
+distinct_crashes: u64 = 0,
+// The run's smallest reproducing crash is only a few bytes long: most inputs
+// probably crash the same way, so the run explored little.
+saturated: bool = false,
 
 pub fn lessThan(_: void, lhs: Self, rhs: Self) bool {
     // 1. Prefer new commits to old commits.
