@@ -59,7 +59,7 @@ jobs:
             use-snapshot-corpus: false
           # TODO: add `check-syntax` (SyntaxGenerator modules through the
           # checker, use-snapshot-corpus: false) once roc's build.zig defines
-          # `build-fuzz-check-syntax`.
+          # `build-fuzz-check-syntax` (roc-lang/roc#13654).
       fail-fast: false
     env:
       # Updating the version is a trick to help deal with some github cache issues
