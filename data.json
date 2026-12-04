@@ -3,15 +3,15 @@
 		"branch": "main",
 		"commit_sha": "21861f7e77d066270a4fe6687b0c8c6a8714297f",
 		"commit_timestamp": 1796374060,
-		"start_timestamp": 1796393243,
-		"fuzzer": "format",
-		"edges_found": 9011,
-		"total_edges": 63247,
-		"unique_crashes": 1,
+		"start_timestamp": 1796393436,
+		"fuzzer": "parse",
+		"edges_found": 13864,
+		"total_edges": 60550,
+		"unique_crashes": 11,
 		"unique_hangs": 0,
-		"total_execs": 1716042,
-		"kind": "success",
-		"encoded_failure": ""
+		"total_execs": 23943138,
+		"kind": "crash",
+		"encoded_failure": "YT0oKCgpKQ0uYygpKQ=="
 	},
 	{
 		"branch": "main",
