@@ -158,6 +158,13 @@ pub fn main(init: std.process.Init) !void {
         \\  opacity: 1 !important;
         \\}
         \\
+        \\.saturated {
+        \\  color: var(--body-bg-color);
+        \\  background-color: var(--magenta);
+        \\  padding: 0.1rem 0.4rem;
+        \\  border-radius: 3px;
+        \\}
+        \\
         \\table tr:nth-child(even) {
         \\  background-color: var(--code-bg);
         \\}
@@ -327,10 +334,20 @@ pub fn main(init: std.process.Init) !void {
                 });
             },
             .crash => {
+                const distinct = if (result.distinct_crashes > 0)
+                    try std.fmt.allocPrint(arena, " ({} distinct)", .{result.distinct_crashes})
+                else
+                    "";
+                const saturated = if (result.saturated)
+                    \\<br><strong class="saturated" title="The smallest reproducing crash is only a few bytes long, so this run explored little. Fix it first.">saturated</strong>
+                else
+                    "";
                 count = try std.fmt.allocPrint(arena,
-                    \\<strong style="color: var(--magenta);">{} crashes</strong>
+                    \\<strong style="color: var(--magenta);">{} crashes</strong>{s}{s}
                 , .{
                     result.unique_crashes,
+                    distinct,
+                    saturated,
                 });
             },
             .hang => {

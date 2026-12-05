@@ -1,7 +1,8 @@
 const std = @import("std");
 const FuzzResult = @import("FuzzResult.zig");
 
-const result_limit = 20;
+// Enough for several runs of every target, so each target keeps a row.
+const result_limit = 60;
 
 pub fn main(init: std.process.Init) !void {
     var gpa_impl = std.heap.DebugAllocator(.{}){};
@@ -21,10 +22,12 @@ pub fn main(init: std.process.Init) !void {
     }
     const args = args_list.items;
 
-    if (args.len != 4) {
+    if (args.len != 4 and args.len != 5) {
         std.debug.print(
             \\ Expected usage:
-            \\ ./app ROC_REPO_PATH FUZZER_NAME FUZZ_OUTPUT_PATH
+            \\ ./app ROC_REPO_PATH FUZZER_NAME FUZZ_OUTPUT_PATH [TRIAGE_PATH]
+            \\
+            \\ TRIAGE_PATH is the --out directory of `scripts/fuzz_triage.py triage`.
             \\
         , .{});
         std.process.exit(1);
@@ -33,6 +36,7 @@ pub fn main(init: std.process.Init) !void {
     const roc_repo_path = args[1];
     const fuzzer_name = args[2];
     const fuzz_output_path = args[3];
+    const triage: Triage = if (args.len == 5) try load_triage(arena, io, args[4]) else .{};
 
     var roc_repo_dir = std.Io.Dir.cwd().openDir(io, roc_repo_path, .{}) catch {
         std.debug.print("unable to find roc repo directory: {s}\n", .{roc_repo_path});
@@ -131,6 +135,8 @@ pub fn main(init: std.process.Init) !void {
                 .unique_hangs = combined_stats.unique_hangs,
                 .kind = kind,
                 .encoded_failure = base64_content,
+                .distinct_crashes = triage.distinct_crashes,
+                .saturated = triage.saturated,
             });
         }
     }
@@ -164,6 +170,8 @@ pub fn main(init: std.process.Init) !void {
             .unique_hangs = combined_stats.unique_hangs,
             .kind = .success,
             .encoded_failure = "",
+            .distinct_crashes = triage.distinct_crashes,
+            .saturated = triage.saturated,
         });
     }
 
@@ -257,6 +265,27 @@ fn read_field(field: []const u8) !u64 {
         return try std.fmt.parseInt(u64, trimmed, 10);
     }
     return error.FieldMissing;
+}
+
+const Triage = struct {
+    distinct_crashes: u64 = 0,
+    saturated: bool = false,
+};
+
+/// Reads `distinct_crashes` and `saturated` from a triage directory. A missing
+/// directory means the run had no crashes to triage.
+fn load_triage(arena: std.mem.Allocator, io: std.Io, triage_path: []const u8) !Triage {
+    var dir = std.Io.Dir.cwd().openDir(io, triage_path, .{}) catch |err| switch (err) {
+        error.FileNotFound => return .{},
+        else => return err,
+    };
+    defer dir.close(io);
+    const distinct = try dir.readFileAlloc(io, "distinct_crashes", arena, .limited(64));
+    const saturated = try dir.readFileAlloc(io, "saturated", arena, .limited(64));
+    return .{
+        .distinct_crashes = try std.fmt.parseInt(u64, std.mem.trim(u8, distinct, &std.ascii.whitespace), 10),
+        .saturated = std.mem.eql(u8, std.mem.trim(u8, saturated, &std.ascii.whitespace), "true"),
+    };
 }
 
 const FuzzerStats = struct {

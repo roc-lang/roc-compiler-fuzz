@@ -30,6 +30,8 @@ permissions:
   contents: write
   deployments: write
   id-token: write
+  # Saturation alerts and the failure alert are issues in this repository.
+  issues: write
   pages: write
 
 jobs:
@@ -55,6 +57,9 @@ jobs:
             use-snapshot-corpus: false
           - name: build-errors
             use-snapshot-corpus: false
+          # TODO: add `check-syntax` (SyntaxGenerator modules through the
+          # checker, use-snapshot-corpus: false) once roc's build.zig defines
+          # `build-fuzz-check-syntax` (roc-lang/roc#13654).
       fail-fast: false
     env:
       # Updating the version is a trick to help deal with some github cache issues
@@ -64,6 +69,9 @@ jobs:
       cache-key: ${{ matrix.fuzzer.name }}-corpus-v4
       fuzzer-exe: fuzz-${{ matrix.fuzzer.name }}
       fuzzer-step: build-fuzz-${{ matrix.fuzzer.name }}
+      # A run whose smallest reproducing crash is at most this many bytes is
+      # saturated (see scripts/fuzz_triage.py).
+      SATURATION_BYTES: 8
       # 16KiB inputs seem like a reasonable file size limit.
       # That should be enough to explore all roc syntax.
       AFL_INPUT_LEN_MAX: 16384
@@ -84,10 +92,22 @@ jobs:
           repository: roc-lang/roc
           ref: ${{ env.roc-branch }}
 
+      # The Zig roc declares, so a Zig upgrade in roc cannot break this job.
+      - name: read roc's zig version
+        id: zig-version
+        run: |
+          version=$(sed -n 's/^[[:space:]]*\.minimum_zig_version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' roc/build.zig.zon)
+          if [ -z "$version" ]; then
+            echo "::error title=no zig version::roc/build.zig.zon declares no minimum_zig_version"
+            exit 1
+          fi
+          echo "Using Zig $version from roc/build.zig.zon"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: install zig
         uses: xyzzylabs/setup-zig@09d85d9dbb73308882e7a26e61a8f706eed40df1 # ratchet:xyzzylabs/setup-zig@v1.0.2
         with:
-          version: 0.17.1
+          version: ${{ steps.zig-version.outputs.version }}
           use-cache: false
 
       - name: install afl++
@@ -377,17 +397,104 @@ jobs:
           || true
 
       - name: list failures
+        id: list-failures
         run: |
           echo "Crashes:"
           ls fuzz-out/main/crashes/
           echo -e "\nHangs:"
           ls fuzz-out/main/hangs/
+          if [ -n "$(ls -A fuzz-out/main/crashes/)" ]; then
+            echo "has-crashes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-crashes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The repro executable runs one input outside AFL++ and prints the panic
+      # and stack trace that triage groups crashes by.
+      # Triage must not cost the run its results: its steps continue on
+      # error, and "fail on triage error" fails the job after recording them.
+      - name: build roc repro
+        id: build-repro
+        if: steps.list-failures.outputs.has-crashes == 'true'
+        continue-on-error: true
+        uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
+        with:
+          command: "cd roc && zig build -j1 -Doptimize=ReleaseSafe build-repro-${{ matrix.fuzzer.name }}"
+          error_string_contains: "build.zig.zon"
+          retry_count: 3
+
+      # Groups crashes by signature and flags a saturated run; writes the
+      # step summary.
+      - name: triage crashes
+        id: triage
+        if: steps.list-failures.outputs.has-crashes == 'true' && steps.build-repro.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python3 roc-compiler-fuzz/scripts/fuzz_triage.py triage \
+            --target "${{ matrix.fuzzer.name }}" \
+            --repro "roc/zig-out/bin/repro-${{ matrix.fuzzer.name }}" \
+            --crashes fuzz-out/main/crashes \
+            --out fuzz-triage \
+            --saturation-bytes "$SATURATION_BYTES"
+
+      # One open issue per saturated target in this repository, closed again
+      # by the target's first unsaturated scheduled run.
+      - name: alert on saturation
+        if: >-
+          github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+          && steps.build-repro.outcome != 'failure' && steps.triage.outcome != 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SATURATED: ${{ steps.triage.outputs.saturated || 'false' }}
+          SMALLEST: ${{ steps.triage.outputs.smallest }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TARGET: ${{ matrix.fuzzer.name }}
+        run: |
+          title="Fuzz target $TARGET is saturated"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" \
+            --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$SATURATED" = "true" ]; then
+            body="Run $RUN_URL: the smallest reproducing \`fuzz-$TARGET\` crash is $SMALLEST bytes (threshold $SATURATION_BYTES). Most inputs likely crash the same way, so the target explores little until that crash is fixed. See the run summary for the distinct crash signatures."
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --comment "Run $RUN_URL is no longer saturated."
+          fi
+
+      # Off unless the repository variable FILE_ROC_ISSUES is 'true'. Needs the
+      # ROC_ISSUES_TOKEN secret: a token that may create issues on roc-lang/roc.
+      - name: file findings on roc
+        id: file-issues
+        continue-on-error: true
+        if: >-
+          steps.triage.outcome == 'success'
+          && github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+          && vars.FILE_ROC_ISSUES == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.ROC_ISSUES_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MAX_ISSUES: ${{ vars.MAX_ROC_ISSUES_PER_TARGET || '1' }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning title=no token::FILE_ROC_ISSUES is on but the ROC_ISSUES_TOKEN secret is not set; not filing."
+            exit 0
+          fi
+          python3 roc-compiler-fuzz/scripts/fuzz_triage.py file-issues \
+            --target "${{ matrix.fuzzer.name }}" \
+            --triage fuzz-triage \
+            --repo roc-lang/roc \
+            --commit "$(git -C roc rev-parse HEAD)" \
+            --run-url "$RUN_URL" \
+            --max-issues "$MAX_ISSUES"
 
       # calculate list of crashes/hangs to report
       - name: build update-database data
         uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
         with:
-          command: "cd roc-compiler-fuzz && zig build update-database -- ../roc ${{ matrix.fuzzer.name }} ../fuzz-out"
+          command: "cd roc-compiler-fuzz && zig build update-database -- ../roc ${{ matrix.fuzzer.name }} ../fuzz-out ../fuzz-triage"
           error_string_contains: "build.zig.zon"
           retry_count: 3
 
@@ -420,6 +527,12 @@ jobs:
             sleep 10
           done
 
+      - name: fail on triage error
+        if: steps.build-repro.outcome == 'failure' || steps.triage.outcome == 'failure' || steps.file-issues.outcome == 'failure'
+        run: |
+          echo "::error title=triage failed::Building the repro executable, triaging crashes or filing them failed; results were recorded regardless."
+          exit 1
+
   deploy:
     # deploy site even if one of the fuzzers fails.
     if: ${{ success() || failure() || inputs.fuzz-time == 0 }}
@@ -429,10 +542,22 @@ jobs:
       - name: checkout roc-compiler-fuzz
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
 
+      # This job builds only this repository's tools, so it takes the Zig
+      # this repository declares.
+      - name: read zig version
+        id: zig-version
+        run: |
+          version=$(sed -n 's/^[[:space:]]*\.minimum_zig_version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' build.zig.zon)
+          if [ -z "$version" ]; then
+            echo "::error title=no zig version::build.zig.zon declares no minimum_zig_version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: install zig
         uses: xyzzylabs/setup-zig@09d85d9dbb73308882e7a26e61a8f706eed40df1 # ratchet:xyzzylabs/setup-zig@v1.0.2
         with:
-          version: 0.17.1
+          version: ${{ steps.zig-version.outputs.version }}
           use-cache: false
 
       - name: generate site - git pull
@@ -451,3 +576,36 @@ jobs:
           path: 'www'
       - name: deploy site
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # ratchet:actions/deploy-pages@v5
+
+  # A failed scheduled run opens an issue here (or comments on the open one);
+  # the next fully successful scheduled run closes it. Before this, an eight
+  # week outage went unnoticed because nothing told anyone.
+  report-failure:
+    if: ${{ always() && github.event_name == 'schedule' && github.ref == 'refs/heads/main' }}
+    needs: [fuzz, deploy]
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: open, update or close the failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FUZZ_RESULT: ${{ needs.fuzz.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Scheduled fuzz run failing"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" \
+            --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ "$FUZZ_RESULT" = "success" ] && [ "$DEPLOY_RESULT" = "success" ]; then
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --comment "Recovered: $RUN_URL succeeded."
+            fi
+            exit 0
+          fi
+          body="Scheduled run $RUN_URL did not succeed (fuzz: $FUZZ_RESULT, deploy: $DEPLOY_RESULT). The dashboard stops updating for any target whose job failed. This issue closes itself after the next fully successful scheduled run."
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
