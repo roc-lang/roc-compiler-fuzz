@@ -3,15 +3,15 @@
 		"branch": "main",
 		"commit_sha": "97c7041b62d90f43bc81e4ae65d9c5c5435ebe17",
 		"commit_timestamp": 1796531572,
-		"start_timestamp": 1796572493,
-		"fuzzer": "build",
-		"edges_found": 164505,
-		"total_edges": 1139161,
-		"unique_crashes": 568,
+		"start_timestamp": 1796573451,
+		"fuzzer": "build-errors",
+		"edges_found": 173359,
+		"total_edges": 1139163,
+		"unique_crashes": 351,
 		"unique_hangs": 0,
-		"total_execs": 293772,
+		"total_execs": 391081,
 		"kind": "crash",
-		"encoded_failure": "VVVVqv//////6f8wMDAUzezHjKCMjIyMjIyMjDo6On8VFfoAAPr/////////t/7CAAAA/////2pqnWrh//////8X////////////3d3Hx8fHx8fHx8fHx8fH3d3d3d3H3d3d3d3d3dzd3d3d9N0jxN3d3Tg4ODjdGn7py8sAf/84ON3dx93d3d3d3d3c3d3d3Sb09PT09PT09PT09PT09PT09PT09Dj1M9QUAAACfwEC6ekCAn8AAunp6Wnp6enpPv////+dnezR7Ozs7eydnZ2dnekCAn8AAunp9Gnp6enpPsHAwcEgAOkCAuzs7PPs7Ozs7Ojs7Ozs7ezs7Ozs8wLpAgICAgICAgICAgICAgICf+zs7Ozs7OzsnZ3p6enpGgEAgOnp6ek+Pj7BwSAA6f/BwMHBIADpAgICAgICAgICAgICAgICAgICf+zs7Ozs7OzsnZ3p6enpGgHp6ens3+n7yenp6enp3u+DgoOCgoKCEAAAAIKDgoKCgoKCgoJq///p6aurq6v/f6urq6urq6ur6cHBwcHBwcF+8wLqAgICAgICAgICAgICAgICf8HBwenp6enp6enp6ekAEOnp6cnp6enp6fvBwcH3FRUVAAB//zg49ejpywTLy8vd3Tg4ODjdAAAAAAAAAAAAAAAAAH//OMrp6enpA37paenp+ek+wenp6QI49TPUFAAAAn8BAunpAgJrAALp6elp6enp6T7BwcEPAvcC6enp6emdnZ2dnZ2dnb+dnZ2dnZ3d3Rzd3d3d3N3e3QX//wXp6end3d3d793c3d3d3N0BAAAVFRUVERUVAAB/Asc46ejpAgJ/wcHBwQAC6enpad2urq6urq6urq6urq6urq6urgD0R9wf3gD0R9wf6TkpKSaC///p6ekAAAAAAAAAAAAAAAAAAAAAAAAAaenp6enp6aurq6v/f6urq6urnqsAgOnp6ek+Pj7BwSAX6f/BwMHBIKvpwcHBwcHBwTg46ejpAgJ/wcHBwQAC6enpaenp6eno6enpLS0tLS0tLS0tLS0t3QB/3d3H3d3d3QX//wXd3d3d3bSdnZ3/3f8ABAN+6Wnp6fnpPsHp6ekCOPUz1BQAAAJ/AQLp6dzd3XBwcHCCgoKCgv//6emrqw=="
+		"encoded_failure": "AAgAAP8BCP/0APQ8PDxycvoAAPoaGjwzMzMz9/f39/cAQPf39/gN9/f3QPlTPP//NDQ0//9XNKenp6enp6enpyEhISEhISEhISEhISEhISEhp6enp6enp6enp6enEACnp6f19fX1UlJSUlJSUlNTU1NTFwgZGRkZI1paPXWAdXV1dXV2dXV1dnZ2dnZ2dnZ2f/9TU1MjMzPgCFNTMlJTU0VTMzMz9wzy+nj39/dm/0D39/f4Dff390D5rFNTUztTM1NTU1JS9VNTZDHoU1NUAAAA9/f39/f391MNU15TGf9TU1NuU1NTU1M7UwIAU1NIUztTUwDmU1NTU1MzMzP29/f3gAAAAgA="
 	},
 	{
 		"branch": "main",
