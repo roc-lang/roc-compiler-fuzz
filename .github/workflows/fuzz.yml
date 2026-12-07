@@ -383,11 +383,11 @@ jobs:
           echo -e "\nHangs:"
           ls fuzz-out/main/hangs/
 
-      # calculate list of crashes/hangs to report
-      - name: build update-database data
+      # build update-database tool
+      - name: build update-database
         uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
         with:
-          command: "cd roc-compiler-fuzz && zig build update-database -- ../roc ${{ matrix.fuzzer.name }} ../fuzz-out"
+          command: "cd roc-compiler-fuzz && zig build"
           error_string_contains: "build.zig.zon"
           retry_count: 3
 
@@ -399,14 +399,13 @@ jobs:
           git config --global user.name "${{ github.actor }}"
           git config --global user.email "${{ github.actor }}@users.noreply.github.com"
 
-          # Save the generated data.json so it can be re-applied after each git reset.
-          cp data.json /tmp/updated-data.json
+          cp zig-out/bin/update-database /tmp/update-database
 
           # allow for 10 tries to update the database.
           for i in {1..10}; do
             git fetch origin main
             git reset --hard origin/main
-            cp /tmp/updated-data.json data.json
+            /tmp/update-database ../roc "${{ matrix.fuzzer.name }}" ../fuzz-out
             if [ $(git status --porcelain | wc -l) -eq "0" ]; then
               echo "No changes."
               break

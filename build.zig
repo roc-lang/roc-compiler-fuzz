@@ -14,12 +14,12 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(update_database);
 
-    const run_update_datbase_cmd = b.addRunArtifact(update_database);
-    run_update_datbase_cmd.step.dependOn(b.getInstallStep());
-    run_update_datbase_cmd.addPassthruArgs();
+    const run_update_database_cmd = b.addRunArtifact(update_database);
+    run_update_database_cmd.step.dependOn(b.getInstallStep());
+    run_update_database_cmd.addPassthruArgs();
 
-    const run_update_datbase_step = b.step("update-database", "Update the database with new fuzzing results");
-    run_update_datbase_step.dependOn(&run_update_datbase_cmd.step);
+    const run_update_database_step = b.step("update-database", "Update the database with new fuzzing results");
+    run_update_database_step.dependOn(&run_update_database_cmd.step);
 
     const generate_website = b.addExecutable(.{
         .name = "generate-website",
@@ -35,6 +35,6 @@ pub fn build(b: *std.Build) void {
     run_generate_website_cmd.step.dependOn(b.getInstallStep());
     run_generate_website_cmd.addPassthruArgs();
 
-    const run_generate_website_step = b.step("generate-website", "Update the website based on the contents of the datbase");
+    const run_generate_website_step = b.step("generate-website", "Update the website based on the contents of the database");
     run_generate_website_step.dependOn(&run_generate_website_cmd.step);
 }
