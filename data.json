@@ -3,15 +3,15 @@
 		"branch": "main",
 		"commit_sha": "c26ff895f69bfb8fc197aa9009142e9e010f208c",
 		"commit_timestamp": 1796573722,
-		"start_timestamp": 1796606042,
-		"fuzzer": "typecheck",
-		"edges_found": 142577,
-		"total_edges": 1138184,
-		"unique_crashes": 91,
+		"start_timestamp": 1796605925,
+		"fuzzer": "build-errors",
+		"edges_found": 174494,
+		"total_edges": 1139163,
+		"unique_crashes": 306,
 		"unique_hangs": 0,
-		"total_execs": 350875,
+		"total_execs": 377807,
 		"kind": "crash",
-		"encoded_failure": "DePhygBfRl9fX19fX19fDAAAAABfX3lfX19fX19fX19fX19f+gAA+gAAAF9fXwAEXwAQX19f4ewQAAAAAAAV6v9fX3lfX19MX19fX0s="
+		"encoded_failure": "AAgAAR3l8wAC1Pf3IAAFAPdA+VNTU1NTU/3dCgAIAAAA5fMAAgDn/wD59/cgAAUA90D5U1NTU1NT/d0KAAgAAADl8wACAP8A8/8D/xIgCAD19fX79fX19fX19dn19fnuRzN/MzMzMzMzMzMsMzP39+T39wBA9/ga+A0F//8F+1NTU1M7U1NTUzMzM+D5T08AAAgACFNTMlJTU0VTMzMz9/f39/cAQPfxdQABAAB1dV5/////qamp+qmpqfMAAgD/APP/A/3dCgD/APP/AAH/+gXi1FNTO1NTU1MzM1NTU1NTZDHoU1NTUztTU1PTMzMzEFM7U1NTU1NTU1NTdURTAgBTU0hTO1NTU1NTU1NTU1MCAFNTtra2tra2qamp8wACAP8A8/8D/d0KVAAAAA=="
 	},
 	{
 		"branch": "main",
