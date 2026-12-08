@@ -13,8 +13,9 @@ targets=$(jq -er '.[].name' release/targets.json)
 for target in $targets; do
     cp -R "roc/test/fuzzing/corpus/$target" "$bundle/corpus/"
     for suffix in '' -debug; do
-        exe="fuzz-$target$suffix"
-        install -m755 "artifacts/$ROC_SHA-$exe/$exe" "$bundle/bin/"
+        lane="$target$suffix"
+        artifact="artifacts/$ROC_SHA-fuzz-$lane"
+        install -m755 "$artifact/fuzz-$lane" "$artifact/repro-$lane" "$bundle/bin/"
     done
 done
 

@@ -2,8 +2,8 @@
 
 A fuzzer tries many small inputs and saves the ones that make the compiler
 crash or hang. Start with `parse` to exercise how Roc reads source files.
-The archive includes AFL++, the instrumented compiler stages, and seed inputs.
-You only need Zig for the optional source-level replay below.
+The archive includes AFL++, seed inputs, and a standalone replay tool for each
+fuzzer. You can fuzz and replay inputs without installing Zig or building Roc.
 
 ## Start your first run
 
@@ -52,19 +52,18 @@ Use the default lane for throughput and Debug when you want those extra checks.
 
    If minimization fails, attach the original. For a hang, attach the saved
    input and include the timeout from `run.sh`.
-3. For generator targets the bytes are instructions to a generator whose
-   behavior changes over time. If you have Zig, capture the generated Roc
-   program and diagnostic output from the matching compiler checkout. From
-   the extracted bundle, using the lane and input variables above:
+3. Replay the saved input using the tool from the same archive and lane.
+   For example, a finding from `./run.sh build-debug` goes to
+   `bin/repro-build-debug`. From the bundle directory, use the `lane` and
+   `input` values above:
 
    ```sh
-   bundle=$PWD
-   git clone https://github.com/roc-lang/roc.git roc-src
-   cd roc-src
-   git checkout --detach "$(cat "$bundle/ROC_COMMIT")"
-   # Use the minimum_zig_version specified in build.zig.zon.
-   zig build "run-repro-$lane" -- -v "$bundle/$input" > "$bundle/replay.txt" 2>&1
+   "bin/repro-$lane" -v "$input" > replay.txt 2>&1
    ```
+
+   The tool runs that input once. For generator targets, verbose output
+   includes the generated program. Keep it with the original bytes because
+   a later Roc version may generate a different program from those bytes.
 
 4. Search for an existing report, then open a [Roc compiler issue](https://github.com/roc-lang/roc/issues).
    Give it a descriptive title such as “parse-debug crashes while reading a record”.
@@ -73,4 +72,4 @@ Use the default lane for throughput and Debug when you want those extra checks.
    Describe what you observed. Attach the input as a file (zip binary inputs),
    any minimized input, and the generated program or
    replay output if available. An input and its matching SHA are useful even
-   if you couldn't minimize it or build Roc locally.
+   if you couldn't minimize it or replay it.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 asset="roc-fuzzers-${ROC_SHA:?missing Roc revision}-x86_64-linux-musl.tar.zst"
-notes="ReleaseSafe and Debug fuzzers for [Roc commit $ROC_SHA](https://github.com/roc-lang/roc/commit/$ROC_SHA).
+notes="ReleaseSafe and Debug fuzzers and matching standalone replay tools for [Roc commit $ROC_SHA](https://github.com/roc-lang/roc/commit/$ROC_SHA).
 
 Extract the .tar.zst asset, enter the roc-fuzzers directory, and run \`./run.sh parse\`.
 See README.md in the archive for host setup, target selection, and how to report a compiler bug."

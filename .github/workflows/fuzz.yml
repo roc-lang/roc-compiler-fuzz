@@ -73,7 +73,7 @@ jobs:
       # Updating the key generates a new cache but gets around save failures.
       cache-key: ${{ matrix.fuzzer.name }}${{ matrix.suffix }}-corpus-v4
       fuzzer-exe: fuzz-${{ matrix.fuzzer.name }}${{ matrix.suffix }}
-      fuzzer-step: build-fuzz-${{ matrix.fuzzer.name }}${{ matrix.suffix }}
+      repro-exe: repro-${{ matrix.fuzzer.name }}${{ matrix.suffix }}
       # 16KiB inputs seem like a reasonable file size limit.
       # That should be enough to explore all roc syntax.
       AFL_INPUT_LEN_MAX: 16384
@@ -116,18 +116,28 @@ jobs:
       - name: build roc fuzzer
         uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
         with:
-          command: "cd roc && zig build -j1 -Dfuzz -Doptimize=ReleaseSafe -Dtarget=x86_64-linux-musl -Dsystem-afl=false ${{ env.fuzzer-step }} build-afl-tools"
+          command: "cd roc && zig build -j1 -Dfuzz -Doptimize=ReleaseSafe -Dtarget=x86_64-linux-musl -Dsystem-afl=false build-${{ env.fuzzer-exe }} build-afl-tools"
           error_string_contains: "build.zig.zon"
           retry_count: 3
 
-      - name: stage fuzzer and vendored AFL++ tools
+      - name: build matching standalone replay tool
+        uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
+        with:
+          command: "cd roc && zig build -j1 -Doptimize=ReleaseSafe -Dtarget=x86_64-linux-musl build-${{ env.repro-exe }}"
+          error_string_contains: "build.zig.zon"
+          retry_count: 3
+
+      - name: stage lane binaries and vendored AFL++ tools
         env:
           FUZZER: ${{ env.fuzzer-exe }}
+          REPRO: ${{ env.repro-exe }}
         run: |
           mkdir -p artifacts
-          strip -o "artifacts/$FUZZER" "roc/zig-out/bin/$FUZZER"
-          file "artifacts/$FUZZER" | grep -E 'ELF 64-bit.*x86-64.*(statically linked|static-pie linked)'
-          chmod +x "artifacts/$FUZZER"
+          for exe in "$FUZZER" "$REPRO"; do
+            strip -o "artifacts/$exe" "roc/zig-out/bin/$exe"
+            file "artifacts/$exe" | grep -E 'ELF 64-bit.*x86-64.*(statically linked|static-pie linked)'
+            chmod +x "artifacts/$exe"
+          done
           ln "artifacts/$FUZZER" "./$FUZZER.afl"
           tools="$GITHUB_WORKSPACE/roc/zig-out/AFLplusplus/bin"
           # Zig's pinned AFL++ source also supplies the helper scripts.
@@ -137,11 +147,11 @@ jobs:
           echo "$tools" >> "$GITHUB_PATH"
           echo "AFL_PATH=$tools" >> "$GITHUB_ENV"
 
-      - name: upload fuzzer
+      - name: upload fuzzer and replay tool
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # ratchet:actions/upload-artifact@v4
         with:
           name: ${{ needs.prepare.outputs.roc-sha }}-${{ env.fuzzer-exe }}
-          path: artifacts/${{ env.fuzzer-exe }}
+          path: artifacts/
           if-no-files-found: error
           retention-days: 2
           overwrite: true
@@ -493,6 +503,7 @@ jobs:
             AFL_MAP_SIZE=131072 roc-fuzzers/bin/afl-showmap -q -i roc-fuzzers/seed -o "$RUNNER_TEMP/$lane" \
               -- "roc-fuzzers/bin/fuzz-$lane"
             test -s "$RUNNER_TEMP/$lane/0"
+            "roc-fuzzers/bin/repro-$lane" -v roc-fuzzers/seed/0
           done
           bash release/publish.sh upload
 
