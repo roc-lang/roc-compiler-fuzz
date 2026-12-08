@@ -2,8 +2,8 @@
 
 A fuzzer tries many small inputs and saves the ones that make the compiler
 crash or hang. Start with `parse` to exercise how Roc reads source files.
-The archive includes AFL++, seed inputs, and a standalone replay tool for each
-fuzzer. You can fuzz and replay inputs without installing Zig or building Roc.
+Every `bin/fuzz-<lane>` in the archive comes with a matching `bin/repro-<lane>`
+that runs one saved input. Both work without installing Zig or building Roc.
 
 ## Start your first run
 
@@ -36,6 +36,21 @@ Use the default lane for throughput and Debug when you want those extra checks.
 | tokenize, parse, canonicalize | Read Roc source and resolve its names | Roc files in `corpus/<target>/`, with `roc.dict` for keywords |
 | format, typecheck, build, build-errors | Generate Roc programs to check formatting, types, compilation, or handling of type errors | One byte in `seed/` that the generator turns into a program |
 
+## Replay one input with the repro tools
+
+Use the same archive and lane that produced the input, including the `-debug`
+suffix when present. For example, `./run.sh build-debug` uses
+`bin/fuzz-build-debug`, and its replay tool is `bin/repro-build-debug`.
+Try it with the bundled seed from the extracted `roc-fuzzers/` directory:
+
+```sh
+bin/repro-build-debug -v seed/0
+```
+
+Replace `seed/0` with a saved input to replay it. For generator targets,
+`-v` prints the generated Roc program. Keep that output with the original
+bytes because a later Roc commit may generate a different program from them.
+
 ## Report a compiler bug
 
 1. Look for files named `id:*` in `out-<lane>/default/crashes/` or
@@ -52,18 +67,12 @@ Use the default lane for throughput and Debug when you want those extra checks.
 
    If minimization fails, attach the original. For a hang, attach the saved
    input and include the timeout from `run.sh`.
-3. Replay the saved input using the tool from the same archive and lane.
-   For example, a finding from `./run.sh build-debug` goes to
-   `bin/repro-build-debug`. From the bundle directory, use the `lane` and
-   `input` values above:
+3. Capture the replay output for your report using the `lane` and `input`
+   values above:
 
    ```sh
    "bin/repro-$lane" -v "$input" > replay.txt 2>&1
    ```
-
-   The tool runs that input once. For generator targets, verbose output
-   includes the generated program. Keep it with the original bytes because
-   a later Roc version may generate a different program from those bytes.
 
 4. Search for an existing report, then open a [Roc compiler issue](https://github.com/roc-lang/roc/issues).
    Give it a descriptive title such as “parse-debug crashes while reading a record”.
