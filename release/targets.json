@@ -1,0 +1,9 @@
+[
+  {"name": "tokenize", "use-snapshot-corpus": true},
+  {"name": "parse", "use-snapshot-corpus": true},
+  {"name": "canonicalize", "use-snapshot-corpus": true},
+  {"name": "format", "use-snapshot-corpus": false},
+  {"name": "typecheck", "use-snapshot-corpus": false},
+  {"name": "build", "use-snapshot-corpus": false},
+  {"name": "build-errors", "use-snapshot-corpus": false}
+]

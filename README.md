@@ -14,3 +14,9 @@ Only the most recent failures are kepts around. Old bugs are forgotten until the
 
 To help the fuzzer explore better, the fuzzing corpus is cached between runs.
 This enables the fuzzer to basically pickup where it left off.
+
+## Run the CI fuzzers locally
+
+Download the x86_64 Linux archive from the [rolling release](https://github.com/roc-lang/roc-compiler-fuzz/releases/tag/latest).
+Extract it and run `./run.sh parse` or `./run.sh parse-debug` from the
+`roc-fuzzers/` directory. The archive README covers host setup and seed inputs.
