@@ -33,37 +33,47 @@ permissions:
   pages: write
 
 jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      roc-sha: ${{ steps.inputs.outputs.sha }}
+      roc-branch: ${{ steps.inputs.outputs.branch }}
+      targets: ${{ steps.inputs.outputs.targets }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
+        with:
+          repository: roc-lang/roc
+          ref: ${{ env.roc-branch }}
+          path: roc
+      - id: inputs
+        run: |
+          branch=$(git -C roc branch --show-current)
+          sha=$(git -C roc rev-parse HEAD)
+          targets=$(jq -ce . release/targets.json)
+          {
+            echo "branch=$branch"
+            echo "sha=$sha"
+            echo "targets=$targets"
+          } >> "$GITHUB_OUTPUT"
+
   fuzz:
+    needs: prepare
     timeout-minutes: 300
     if: ${{ (inputs.fuzz-time || 7200) != 0 }}
     strategy:
       matrix:
-        fuzzer:
-          - name: tokenize
-            use-snapshot-corpus: true
-          - name: parse
-            use-snapshot-corpus: true
-          - name: canonicalize
-            use-snapshot-corpus: true
-          # These generate Roc programs from arbitrary input bytes, so they
-          # start from a one-byte seed instead of Roc source.
-          - name: format
-            use-snapshot-corpus: false
-          - name: typecheck
-            use-snapshot-corpus: false
-          - name: build
-            use-snapshot-corpus: false
-          - name: build-errors
-            use-snapshot-corpus: false
+        fuzzer: ${{ fromJSON(needs.prepare.outputs.targets) }}
+        suffix: ['', '-debug']
       fail-fast: false
     env:
       # Updating the version is a trick to help deal with some github cache issues
       # Github cache is not meant to be deleted and overwritten.
       # As such, this flow can sometimes break the cache leading to only save failures.
       # Updating the key generates a new cache but gets around save failures.
-      cache-key: ${{ matrix.fuzzer.name }}-corpus-v4
-      fuzzer-exe: fuzz-${{ matrix.fuzzer.name }}
-      fuzzer-step: build-fuzz-${{ matrix.fuzzer.name }}
+      cache-key: ${{ matrix.fuzzer.name }}${{ matrix.suffix }}-corpus-v4
+      fuzzer-exe: fuzz-${{ matrix.fuzzer.name }}${{ matrix.suffix }}
+      fuzzer-step: build-fuzz-${{ matrix.fuzzer.name }}${{ matrix.suffix }}
       # 16KiB inputs seem like a reasonable file size limit.
       # That should be enough to explore all roc syntax.
       AFL_INPUT_LEN_MAX: 16384
@@ -82,7 +92,14 @@ jobs:
         with:
           path: roc
           repository: roc-lang/roc
-          ref: ${{ env.roc-branch }}
+          ref: ${{ needs.prepare.outputs.roc-sha }}
+
+      # update-database records the current branch as well as the commit.
+      - name: retain the Roc branch name on the pinned checkout
+        if: needs.prepare.outputs.roc-branch != ''
+        env:
+          ROC_BRANCH: ${{ needs.prepare.outputs.roc-branch }}
+        run: git -C roc switch -C "$ROC_BRANCH"
 
       - name: install zig
         uses: xyzzylabs/setup-zig@09d85d9dbb73308882e7a26e61a8f706eed40df1 # ratchet:xyzzylabs/setup-zig@v1.0.2
@@ -90,32 +107,54 @@ jobs:
           version: 0.17.1
           use-cache: false
 
-      - name: install afl++
-        run: |
-          sudo apt update
-          sudo apt install -y afl++
-          afl-fuzz --version
-
       # The canonicalize, typecheck, build and build-errors fuzzers compile the
       # whole compiler; building fuzz-canonicalize peaks at about 16 GiB RSS,
       # more than the runner's RAM.
       - name: enlarge swap
         uses: ./roc-compiler-fuzz/.github/actions/enlarge-linux-swap
 
-      # Zig instruments the fuzzer itself (trace-pc-guard) and roc's build links
-      # it against the system AFL++ runtime (afl-compiler-rt.o). That runtime is
-      # built against glibc, hence the gnu target. afl-cc is not involved, so
-      # there is no separate cmplog build: it would be the same binary.
       - name: build roc fuzzer
         uses: ./roc-compiler-fuzz/.github/actions/flaky-retry
         with:
-          command: "cd roc && zig build -j1 -Dfuzz -Doptimize=ReleaseSafe -Dtarget=native-native-gnu -Dsystem-afl ${{ env.fuzzer-step }}"
+          command: "cd roc && zig build -j1 -Dfuzz -Doptimize=ReleaseSafe -Dtarget=x86_64-linux-musl -Dsystem-afl=false ${{ env.fuzzer-step }} build-afl-tools"
           error_string_contains: "build.zig.zon"
           retry_count: 3
 
-      - name: build roc fuzzer - move artifact
+      - name: stage fuzzer and vendored AFL++ tools
+        env:
+          FUZZER: ${{ env.fuzzer-exe }}
         run: |
-          mv roc/zig-out/bin/${{ env.fuzzer-exe }} ./${{ env.fuzzer-exe }}.afl
+          mkdir -p artifacts
+          strip -o "artifacts/$FUZZER" "roc/zig-out/bin/$FUZZER"
+          file "artifacts/$FUZZER" | grep -E 'ELF 64-bit.*x86-64.*(statically linked|static-pie linked)'
+          chmod +x "artifacts/$FUZZER"
+          ln "artifacts/$FUZZER" "./$FUZZER.afl"
+          tools="$GITHUB_WORKSPACE/roc/zig-out/AFLplusplus/bin"
+          # Zig's pinned AFL++ source also supplies the helper scripts.
+          config=(roc/zig-pkg/*/afl-system-config)
+          src=$(dirname "${config[0]}")
+          install -m755 "$src"/{afl-system-config,afl-cmin,afl-whatsup} "$tools/"
+          echo "$tools" >> "$GITHUB_PATH"
+          echo "AFL_PATH=$tools" >> "$GITHUB_ENV"
+
+      - name: upload fuzzer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # ratchet:actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.roc-sha }}-${{ env.fuzzer-exe }}
+          path: artifacts/${{ env.fuzzer-exe }}
+          if-no-files-found: error
+          retention-days: 2
+          overwrite: true
+
+      - name: upload AFL++ tools
+        if: matrix.fuzzer.name == 'tokenize' && matrix.suffix == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # ratchet:actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.roc-sha }}-afl-tools
+          path: roc/zig-out/AFLplusplus/bin/
+          if-no-files-found: error
+          retention-days: 2
+          overwrite: true
 
       - name: load cached corpus
         id: restore-cache-corpus
@@ -148,7 +187,7 @@ jobs:
 
       - name: configure system for fuzzing
         run: |
-          sudo afl-system-config
+          sudo "$AFL_PATH/afl-system-config"
 
       - name: debug fuzz executable
         run: |
@@ -405,19 +444,57 @@ jobs:
           for i in {1..10}; do
             git fetch origin main
             git reset --hard origin/main
-            /tmp/update-database ../roc "${{ matrix.fuzzer.name }}" ../fuzz-out
+            /tmp/update-database ../roc "${{ matrix.fuzzer.name }}${{ matrix.suffix }}" ../fuzz-out
             if [ $(git status --porcelain | wc -l) -eq "0" ]; then
               echo "No changes."
               break
             fi
             echo "Committing changes."
             git add data.json
-            git commit -m "update fuzzing database (${{ matrix.fuzzer.name }})"
+            git commit -m "update fuzzing database (${{ matrix.fuzzer.name }}${{ matrix.suffix }})"
             if git push; then
               break
             fi
             sleep 10
           done
+
+  publish:
+    needs: [prepare, fuzz]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.fuzz.result != 'skipped' && (inputs.roc-branch || 'main') == 'main' }}
+    runs-on: ubuntu-24.04
+    env:
+      ROC_SHA: ${{ needs.prepare.outputs.roc-sha }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
+      - name: check rolling release
+        id: release
+        run: bash release/publish.sh check
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # ratchet:actions/checkout@v6
+        if: steps.release.outputs.current != 'true'
+        with:
+          repository: roc-lang/roc
+          ref: ${{ env.ROC_SHA }}
+          path: roc
+      - name: download builds
+        if: steps.release.outputs.current != 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # ratchet:actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: ${{ env.ROC_SHA }}-*
+      - name: package and publish
+        if: steps.release.outputs.current != 'true'
+        run: |
+          bash release/package.sh
+          # Check both packaged tokenizer lanes can deliver coverage to the
+          # packaged AFL++ on the release host before replacing latest.
+          for lane in tokenize tokenize-debug; do
+            AFL_MAP_SIZE=131072 roc-fuzzers/bin/afl-showmap -q -i roc-fuzzers/seed -o "$RUNNER_TEMP/$lane" \
+              -- "roc-fuzzers/bin/fuzz-$lane"
+            test -s "$RUNNER_TEMP/$lane/0"
+          done
+          bash release/publish.sh upload
 
   deploy:
     # deploy site even if one of the fuzzers fails.
