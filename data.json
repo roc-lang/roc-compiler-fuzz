@@ -1,6 +1,20 @@
 [
 	{
 		"branch": "main",
+		"commit_sha": "139beef270c9e482eef7fcfd0877877624cfa44c",
+		"commit_timestamp": 1796814550,
+		"start_timestamp": 1796840094,
+		"fuzzer": "tokenize",
+		"edges_found": 1225,
+		"total_edges": 24597,
+		"unique_crashes": 0,
+		"unique_hangs": 0,
+		"total_execs": 167040817,
+		"kind": "success",
+		"encoded_failure": ""
+	},
+	{
+		"branch": "main",
 		"commit_sha": "4eb763eb0273ab4ba02fb1609b73468e70ed5f80",
 		"commit_timestamp": 1796777635,
 		"start_timestamp": 1796782182,
@@ -264,19 +278,5 @@
 		"total_execs": 8416114,
 		"kind": "crash",
 		"encoded_failure": "TSgjCik6KClTOntvOigpfWQ9bWF0Y2ggMHswPT4oKQkoIiIpPT4wfQ=="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "38efc031081c637efa49d940ae27547998fe0cb5",
-		"commit_timestamp": 1796701876,
-		"start_timestamp": 1796710348,
-		"fuzzer": "typecheck-debug",
-		"edges_found": 178544,
-		"total_edges": 1255830,
-		"unique_crashes": 114,
-		"unique_hangs": 31,
-		"total_execs": 185790,
-		"kind": "hang",
-		"encoded_failure": "/zAwMjAwMDAwMDAwMDIwMDAwMDAwMDAwMjAwMCUwMDAlMDAlJTAwMCU="
 	}
 ]
