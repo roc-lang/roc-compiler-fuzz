@@ -59,6 +59,20 @@
 		"branch": "main",
 		"commit_sha": "139beef270c9e482eef7fcfd0877877624cfa44c",
 		"commit_timestamp": 1796814550,
+		"start_timestamp": 1796840404,
+		"fuzzer": "format-debug",
+		"edges_found": 15156,
+		"total_edges": 71811,
+		"unique_crashes": 0,
+		"unique_hangs": 11,
+		"total_execs": 763862,
+		"kind": "hang",
+		"encoded_failure": "O7owMDA7MC4wMP1razDBazAwd3d3d3d3d3d3d3d3MDAwMHd3d3d3d3d3dzB3dzAwMHd3d3d3d3cwd3d3dzAwMHd3d3d3MDB3d3d3d87Ozs7Ozs7OzuPOzs4wzs7Ozs7OzjDOzs7Ozs4wzs7Ozs7Ozs7OhoaGMDCGhoaGhoaGhoaGhoaGhjAwhoYwhjCGhoaGhoaGhoaGhoaGhoYwhoYwMIaGhoaGhoaGMIaGhoaGMIaGhoaGhoaGhoaGhoaGhoaGhoaGhoYwhoaGhoaGhoaGhoYwhjCGhoaGhjCGhoaGhoaGhoaGhoaGhjCGhoaGhoaGhoaGMIYwMIaGhoaGhoaGhoYwhoYwhoaGhoaGMIaGhoaGMIaGhoaGhoaGhoYwhoYwMIaGMDCGhoaGhoaGMIaGhoaGMIaGhoaGhoaGhjCGhjCGhjCGhoYwhjAwMIaGhoaGMDCGhjCGhoaGhoYwhoaGhoaGMDCGhoaGhjAwMDCGhoYwMDCGhoaGhoaGhjCGhjAwhoaGhoaGhjAwMIaGMDAwMDCGhoaGMDAwhoYwMDAwMIaGMDAwMDCGhjCGMDAwhoYwMDAwMIaGhjAwMDCGhjAwMDAwhoaGMDAwhoaGMDCGMDCGhjAwMIaGhoYwMDAwMIaGMDCGMIaGhoaGMIYwhoYwhoaGhoaGMIaGMDCGhoYwhoaGhoaGhoaGMIaGhoaGMIaGhoYwMDCGhoaGhjCGhoaGMIaGMIaGhoaGhoaGhoaGMDAwMIaGMDAwMDCGhjAwMDCGhoYwMDAwhoaGMDCGhjCGhjAwMDAwhoYwMDAwMIaGMDAwMDCGhjCGhoYwhoaGMIYwMIaGMDAwMDCGhjAwMDCGhoaGhoaGhoaGhoYwhjCGhjAwMDAwhoYwhoaGhoaGhoaGhoaGhoYwMIaGhoYwMDCGhoaGhoaGhjCGhoaGhoaGhoaGMIaGMIaGMIYwhoaGhoaGMIYwhoaGhjCGhoaGhoaGhjCGhoaGhoYwhoYwMDAwhoaGhoaGMDCGhjAwMDAwhoYwMIaGMIaGMDAwMDCGhjAwMDAwhoYwhoaGhoaGhoYwhjCGhjAwMDCGhoaGMIYwhoaGMDAwhjCGhjCGhoaGhoaGMDAwMIaGhjCGhjCGhoaGhoYwhoYwhoaGhoaGhoaGhjCGhoaGhoYwhoaGhoYwMIaGhjAwhoaGhoYwhoaGhoaGMIYwhoaGhoaGhoaGhoaGMIaGhoaGhoaGhoaGMDAwMDCGhoaGhoaGhoYwMDCGMIaGMDAwhoaGhoaGhjAwhoYwMIYwMIaGMDAwMDCGhjCGhoaGhoYwhoYwhoaGhoYwhoaGhoaGMIaGhoaGMDCGhoaGMIaGhoaGhoaGhoaGhoaGMIaGhoaGhjAwhjCGhoaGhjCGhoaGhoaGhoaGMDCGhoaGhjCGhjCGhoaGhjCGhoaGMDAwMDCGhjAwMIYwhoYwhoYwhoaGMIYwhjCGhjAwMDAwhoaGhjAwhoaGhoYwMIaGhoYwhoaGhoaGMDAwhoaGhoaGhjCGhoYwhoaGhoaGhoYwhoaGhoYwMDCGhoaGhoaGhoaGhoYwhoaGhoaGhoaGhoaGhjCGhoaGhoYwMIaGMDCGMDCGhjAwMDAwhoYwMDAwMIaGMDAwMDCGhjAwMDAwhoaGMDAwMIaGhoaGMIaGhoaGMIaGhoYwMIaGhoaGMIaGMDCGhjAwhoaGhoaGhoaGhoaGhjCGhoaGhoaGhoaGhoYwhjAwhoaGMIaGhoaGhoaGMIaGhoaGhoaGhoaGMIaGMIaGhoaGhoaGhoYwhoYwhoaGMIaGhjCGhjCGhoaGMIaGhoaGhjAwhoaGhoaGhoYwMIaGhoaGhoaGhoY="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "139beef270c9e482eef7fcfd0877877624cfa44c",
+		"commit_timestamp": 1796814550,
 		"start_timestamp": 1796840231,
 		"fuzzer": "tokenize-debug",
 		"edges_found": 1607,
@@ -264,19 +278,5 @@
 		"total_execs": 86221,
 		"kind": "hang",
 		"encoded_failure": "/w=="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "38efc031081c637efa49d940ae27547998fe0cb5",
-		"commit_timestamp": 1796701876,
-		"start_timestamp": 1796745748,
-		"fuzzer": "parse",
-		"edges_found": 15772,
-		"total_edges": 69534,
-		"unique_crashes": 14,
-		"unique_hangs": 174,
-		"total_execs": 17129955,
-		"kind": "crash",
-		"encoded_failure": "TCgjCik6cw=="
 	}
 ]
