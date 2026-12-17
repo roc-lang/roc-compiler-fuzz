@@ -3,6 +3,20 @@
 		"branch": "main",
 		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
 		"commit_timestamp": 1797520053,
+		"start_timestamp": 1797525947,
+		"fuzzer": "canonicalize",
+		"edges_found": 188103,
+		"total_edges": 1168863,
+		"unique_crashes": 365,
+		"unique_hangs": 7,
+		"total_execs": 1899294,
+		"kind": "crash",
+		"encoded_failure": "bz17dmFyIGY9fDBT"
+	},
+	{
+		"branch": "main",
+		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
+		"commit_timestamp": 1797520053,
 		"start_timestamp": 1797521353,
 		"fuzzer": "parse",
 		"edges_found": 16496,
@@ -26,6 +40,20 @@
 		"total_execs": 4471905,
 		"kind": "hang",
 		"encoded_failure": "czAwMDpVLT5UcnkoKXMwMDA9fHxpZiAweygpfQ=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
+		"commit_timestamp": 1797520053,
+		"start_timestamp": 1797525947,
+		"fuzzer": "canonicalize",
+		"edges_found": 188103,
+		"total_edges": 1168863,
+		"unique_crashes": 365,
+		"unique_hangs": 7,
+		"total_execs": 1899294,
+		"kind": "hang",
+		"encoded_failure": "ZT1tYXRjaCAwezpFKGEpIiIwfGF8SnNvbi50b19zdHIoe2F9KX1hPTAw"
 	},
 	{
 		"branch": "main",
@@ -250,33 +278,5 @@
 		"total_execs": 16644065,
 		"kind": "crash",
 		"encoded_failure": "dD0wLT4oSyMKLlMoKSkoKCkp"
-	},
-	{
-		"branch": "main",
-		"commit_sha": "13215cc1249131cfd119f04e9974384ef0bd254a",
-		"commit_timestamp": 1797451117,
-		"start_timestamp": 1797456741,
-		"fuzzer": "parse-debug",
-		"edges_found": 19004,
-		"total_edges": 69510,
-		"unique_crashes": 4,
-		"unique_hangs": 210,
-		"total_execs": 5838133,
-		"kind": "hang",
-		"encoded_failure": "bD17fXIwMDByMDAwOnItPlRyeSgpcjAwMHIwMDA9fHx7e30iIn0="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "13215cc1249131cfd119f04e9974384ef0bd254a",
-		"commit_timestamp": 1797451117,
-		"start_timestamp": 1797456741,
-		"fuzzer": "parse-debug",
-		"edges_found": 19004,
-		"total_edges": 69510,
-		"unique_crashes": 4,
-		"unique_hangs": 210,
-		"total_execs": 5838133,
-		"kind": "crash",
-		"encoded_failure": "ZT1tYXRjaCAwezA9PjBbXT0+MFsuLiMKYXNdPT4wfW49e1soKV0oIiIpfQ=="
 	}
 ]
