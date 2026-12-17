@@ -3,6 +3,20 @@
 		"branch": "main",
 		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
 		"commit_timestamp": 1797520053,
+		"start_timestamp": 1797521353,
+		"fuzzer": "parse",
+		"edges_found": 16496,
+		"total_edges": 69891,
+		"unique_crashes": 19,
+		"unique_hangs": 0,
+		"total_execs": 21696606,
+		"kind": "crash",
+		"encoded_failure": "YT0ocw0uYygpKQ=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
+		"commit_timestamp": 1797520053,
 		"start_timestamp": 1797520973,
 		"fuzzer": "tokenize",
 		"edges_found": 1298,
@@ -264,19 +278,5 @@
 		"total_execs": 899567,
 		"kind": "crash",
 		"encoded_failure": "5jCTMDAwkzCmMDAwpjAwMHwAMDAwHx8fJs7NMDAwAR9AMDC3MDABkTD1MAEBAQEB9TMzMzMwMzAwAQABASIzMzMzLjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwAQEBAQEBAQHy4uLi4u3ipt7e3t7e3t4wMN4wMP8w/zAfr4+Ps7O1YWE="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "802f8eb641a2be45abca82e2d137e19ba873763a",
-		"commit_timestamp": 1797410674,
-		"start_timestamp": 1797413848,
-		"fuzzer": "parse-debug",
-		"edges_found": 19070,
-		"total_edges": 69510,
-		"unique_crashes": 6,
-		"unique_hangs": 9,
-		"total_execs": 7213358,
-		"kind": "hang",
-		"encoded_failure": "ZT17e2UjXGVpewAjCi4wLgB0KHRleHQsIGNvbmZpmGNKYXNzaWZ5IGF0nGggbv8HMjMuVTEmLAogIHUzMjogIDEyMy0xMjMuSTY0LAogIGkxMjhOZWc6IC0xMjN1MTI4OiAAAIB/VSBbImxpYmhvc3QuICAxMjMuRGVjMAogIGNvZGVwb2kyMy5JMzIsCiAgaTY0Ot8gMS8zLkk2NCwKICBpMTI4OiAgdTE2TmVnOiAgLTJOZWc6ICAtMTIzLjMxMjMuLi4uLjEyMy5EZWMwCiAgY29kZXBvaTIzLkkzMiwKICBpNjQ63yAxLzMuSTY0LAogIGkxMjg6ICB1MTZOZWc6ICAtMk5lZzogIC0xMjMuMzEyMy4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi5oZXJfZmllbGQgPSAxLmZvbwoKICBpMTZOZWc6IGstMTIzU3RyLnNwbGl0X2ZpcnN0KHNvj3JjZSwgIj0iKS5JMRcsCiAgaTMyTmVnOiAgLTEyMy5JMzIsCiAgaTY0PmVnOiAgLTEyMy5JNjQsCiAgIC0yTmVnOiAgLTEyMy4zMTI4TmVnOiAtMTIzZTEyODEyMwCAf1UxMjgsCiAwaTg6IDMuRGVjLAogIHU4QmluAEAgIDBiMTBQLlU4LAogIHUxNkJpbzogICAAMTAxLlUxNiwKICB1MzJCaW46ICAgIC0xMjMuSTMyLAogIGk2NE5lZzogIC0xMjMuSTY0LAogICAtMk5lZzogIC06IAAuMzEyOE5lZzogLTEyM3UxMhAAIAAAgH9VMTI4LAogMGk4OiAzLkQgMGIxMCAuSTE2LAogIGkzMkJpbjogIDBiMTAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAxLkkzMiwKICBpNjRCaW46ICAuLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLmhlcl9maWVsZCA9IDEuZm9vCgogIGkxNk5lZzogay0xMjNTdHIuc3BsaXRfZmlyc3Qoc2+PcmNlLCAiPSIpLkkxFywKICBpMzJOZWc6ICAtMTIzLkkzMiwKICBpNjQ+ZWc6ICAtMTIzLkk2NCwKICAgLTJOZWc6ICAtMTIzLjMxMjhOZWc6IC0xMjNlMTI4MTIzAIB/VTEyOCwKIDBpODogMy5EZWMsCiAgdThCaW4AQCAgMGIxMFAuVTgsCiAgdTE2QmlvOiAgIAAxMDEuVTE2LAogIHUzMkJpbjogICAgLTEyMy5JMzIsCiAgaTY0TmVnOiAgLTEyMy5JNjQsCiAgIC0yTmVnOiAgLTogAC4zMTI4TmVnOiAtMTIzdTEyEAAgAACAf1UxMjgsCiAwaTg6IDMuRCAwYjEwIC5JMTYsCiAgaTMyQmluOiAgMGIxMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEuSTMyLAogIGk2NEJpbjogIDBi"
 	}
 ]
