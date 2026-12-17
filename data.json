@@ -17,6 +17,34 @@
 		"branch": "main",
 		"commit_sha": "fa834563f1733701fcf67265ad0aa4ed460ca7af",
 		"commit_timestamp": 1797475658,
+		"start_timestamp": 1797489211,
+		"fuzzer": "parse-debug",
+		"edges_found": 19079,
+		"total_edges": 69510,
+		"unique_crashes": 6,
+		"unique_hangs": 2,
+		"total_execs": 6811380,
+		"kind": "crash",
+		"encoded_failure": "cGxhdGZvcm0iInJlcXVpcmVze31leHBvc2VzW11wYWNrYWdlc3t9cHJvdmlkZXN7fXRhcmdldHM6e2lucHV0c19kaXI6IiR7eyIifWltcG9ydCBmLlMgZXhwb3NpbmdbXWltcG9ydApTCWV4cG9zaW5nW11NKCk6e286KCl9ZT17e319ZT1tYXRjaCAwezA9PjB7fT0+MH1uPXsuLi4oLi4uKVtde30oKCksW10pKCIiKX0="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "fa834563f1733701fcf67265ad0aa4ed460ca7af",
+		"commit_timestamp": 1797475658,
+		"start_timestamp": 1797489211,
+		"fuzzer": "parse-debug",
+		"edges_found": 19079,
+		"total_edges": 69510,
+		"unique_crashes": 6,
+		"unique_hangs": 2,
+		"total_execs": 6811380,
+		"kind": "hang",
+		"encoded_failure": "cGFyc2UgOiBTdHIgLT4gVHJ5KFU2NCwgW0JhZElucHV0XSkKcGFyc2UgPSB8c3wgaWYgcyA9PSAiIiBFcnIoQmFkSW5wdXQpIGVsc2UgT2soMSkKCmZpcnN0X3VzZSA6IFN0ciAtPiBTdHIKZmlyc3RfdXNlID0gfHN8IHsKCW4gOiBTdHIKCW4gPSBwYXJzZShzKQoJbgp9CgpzZWNvbmRfdXNlIDogU3RyIC0+IFN0cgpzZWNvbmRfdXNlID0gfHN8IHsKCW0gOiBTdHIKCW0gPSBwYXJzZShzKQoJbQp9Cg=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "fa834563f1733701fcf67265ad0aa4ed460ca7af",
+		"commit_timestamp": 1797475658,
 		"start_timestamp": 1797488569,
 		"fuzzer": "tokenize",
 		"edges_found": 1298,
@@ -250,33 +278,5 @@
 		"total_execs": 265500776,
 		"kind": "success",
 		"encoded_failure": ""
-	},
-	{
-		"branch": "main",
-		"commit_sha": "010767593460d314ea4bb5a3bd459859c31672a0",
-		"commit_timestamp": 1797323356,
-		"start_timestamp": 1797364815,
-		"fuzzer": "parse",
-		"edges_found": 16458,
-		"total_edges": 69828,
-		"unique_crashes": 15,
-		"unique_hangs": 0,
-		"total_execs": 16937566,
-		"kind": "crash",
-		"encoded_failure": "YT0oKCgpKQ0uYygpKQ=="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "010767593460d314ea4bb5a3bd459859c31672a0",
-		"commit_timestamp": 1797323356,
-		"start_timestamp": 1797364644,
-		"fuzzer": "parse-debug",
-		"edges_found": 19062,
-		"total_edges": 69510,
-		"unique_crashes": 7,
-		"unique_hangs": 3,
-		"total_execs": 9574863,
-		"kind": "crash",
-		"encoded_failure": "YT0oKCkNLmMoKSlhPSgwPjAp"
 	}
 ]
