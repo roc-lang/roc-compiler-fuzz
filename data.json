@@ -1,6 +1,20 @@
 [
 	{
 		"branch": "main",
+		"commit_sha": "0cdbc3f030e5f05346a632068ebe6c437cd97c6e",
+		"commit_timestamp": 1797566866,
+		"start_timestamp": 1797572952,
+		"fuzzer": "tokenize",
+		"edges_found": 1298,
+		"total_edges": 24784,
+		"unique_crashes": 0,
+		"unique_hangs": 0,
+		"total_execs": 161240263,
+		"kind": "success",
+		"encoded_failure": ""
+	},
+	{
+		"branch": "main",
 		"commit_sha": "f14fb8473fd597c75df38f665e68fe9fcad72b4d",
 		"commit_timestamp": 1797536854,
 		"start_timestamp": 1797545879,
@@ -262,20 +276,6 @@
 		"unique_crashes": 0,
 		"unique_hangs": 0,
 		"total_execs": 162921356,
-		"kind": "success",
-		"encoded_failure": ""
-	},
-	{
-		"branch": "main",
-		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
-		"commit_timestamp": 1797520053,
-		"start_timestamp": 1797520887,
-		"fuzzer": "tokenize-debug",
-		"edges_found": 1659,
-		"total_edges": 22221,
-		"unique_crashes": 0,
-		"unique_hangs": 0,
-		"total_execs": 103675754,
 		"kind": "success",
 		"encoded_failure": ""
 	}
