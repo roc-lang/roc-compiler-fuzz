@@ -17,6 +17,34 @@
 		"branch": "main",
 		"commit_sha": "0cdbc3f030e5f05346a632068ebe6c437cd97c6e",
 		"commit_timestamp": 1797566866,
+		"start_timestamp": 1797573417,
+		"fuzzer": "parse-debug",
+		"edges_found": 19056,
+		"total_edges": 69631,
+		"unique_crashes": 5,
+		"unique_hangs": 203,
+		"total_execs": 5075820,
+		"kind": "hang",
+		"encoded_failure": "Uzo9e2g6VX0ue2Y6KCktPkxpc3QoKWY9fHwoe30pfQ=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "0cdbc3f030e5f05346a632068ebe6c437cd97c6e",
+		"commit_timestamp": 1797566866,
+		"start_timestamp": 1797573417,
+		"fuzzer": "parse-debug",
+		"edges_found": 19056,
+		"total_edges": 69631,
+		"unique_crashes": 5,
+		"unique_hangs": 203,
+		"total_execs": 5075820,
+		"kind": "crash",
+		"encoded_failure": "aW1wb3J0ClMJZT1tYXRjaCAwezA9Pnt9W109PjBbLi4jCmFzXT0+MAkwPT57fQkoIiIsKCkpPT4wfW09eygpfQ=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "0cdbc3f030e5f05346a632068ebe6c437cd97c6e",
+		"commit_timestamp": 1797566866,
 		"start_timestamp": 1797573046,
 		"fuzzer": "tokenize-debug",
 		"edges_found": 1659,
@@ -250,33 +278,5 @@
 		"total_execs": 4471905,
 		"kind": "crash",
 		"encoded_failure": "aW1wb3J0IFMJZXhwb3NpbmdbXWltcG9ydCBCCmltcG9ydAlCCk06cy0+KClNKCMKKTpp"
-	},
-	{
-		"branch": "main",
-		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
-		"commit_timestamp": 1797520053,
-		"start_timestamp": 1797522252,
-		"fuzzer": "format",
-		"edges_found": 10697,
-		"total_edges": 73397,
-		"unique_crashes": 1,
-		"unique_hangs": 254,
-		"total_execs": 661822,
-		"kind": "crash",
-		"encoded_failure": "MJMwMDAwMDAwMDAwMDAwMDAwHx8fJs7NMDAwAR9AHzC3MDABkTD1MKwBAQEBAfUzMzMzMDMzMAEAAQEiM3MzQUFBQTAwMDD3QUFBQTAwMDAwMDAwMDAwMDAwMDAwMJN77+Pv7+/vMDAw9/cwMDAw6uIxMDExMTExMTExMDEwMDEwMTAxMTExMTAwMAEBMPIBAQEBMDAwMDAwMDAwMDAwMDAwMDAwMDAz"
-	},
-	{
-		"branch": "main",
-		"commit_sha": "47f9cd28501f19b18aa6ff6529bf4084a45fd1b3",
-		"commit_timestamp": 1797520053,
-		"start_timestamp": 1797522084,
-		"fuzzer": "format-debug",
-		"edges_found": 15490,
-		"total_edges": 72186,
-		"unique_crashes": 0,
-		"unique_hangs": 279,
-		"total_execs": 558192,
-		"kind": "hang",
-		"encoded_failure": "XMPDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMN/gwQEBgYGwzDDMMPDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8LDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDf//Dw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDEMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PD"
 	}
 ]
