@@ -17,6 +17,34 @@
 		"branch": "main",
 		"commit_sha": "83f412e9073355b224fe768501f05c225182d3be",
 		"commit_timestamp": 1797717471,
+		"start_timestamp": 1797729302,
+		"fuzzer": "parse-debug",
+		"edges_found": 19237,
+		"total_edges": 69631,
+		"unique_crashes": 8,
+		"unique_hangs": 2,
+		"total_execs": 8807936,
+		"kind": "crash",
+		"encoded_failure": "dD0wLT4oXFwKIwopKCk="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "83f412e9073355b224fe768501f05c225182d3be",
+		"commit_timestamp": 1797717471,
+		"start_timestamp": 1797729302,
+		"fuzzer": "parse-debug",
+		"edges_found": 19237,
+		"total_edges": 69631,
+		"unique_crashes": 8,
+		"unique_hangs": 2,
+		"total_execs": 8807936,
+		"kind": "hang",
+		"encoded_failure": "aW50PSAoKC1kLjUpKS5EZWMKc3RyaW5hYyA9ICgoLWQuKS5EZWMgb24gJHtzdHJlICgoLWQucGFja2FnZVtde2Q6e0l0b3J0IE1vZCBlMC4wMGEgOiBVOAphID0gMjU9CgpiIE0gID0gITJde2Q6e0l0b3J0IE1vZCBlMC4wMGEgOiBVOAphID0gMjU1CgpiIE0gID0gITI5NDk2NzI5NVQgJ1xFRUVFRUVFRUVEREREREREREREREREREREREREREREREREdShFRUVFRUVFRUVFRUVFRUVFRSAicHQ6IF8gfQoKZCA9IHsgb3B0OiBfLCBvdGhkM3QgOiBDRERERERERERERERERERERERERERERERERERBf////woKdCA6IFQKdCA+IFQ2KCh0KCh0LDkuMjNlLTQ5OTk5OiB7IG8gfQoKZCA9IHsgb3B0OiBfLCBvdGhkM3QgOiBDRERERERERERERERERERERERERERERERERERBf////woKdCA6IFQKdCA+IFQ2KCh0KCh0LDkuMjNlLTQ5OTk5OiB7IG9FRUVFRUVFRUVFRUVFRUVFRSA6IDE5OTk5OTk5OTB1OC4wCTBfCnB0ID86IFN0ciB9OiAicHQ6IF8gfQoKZCA9IHsgb3B0OiBfLCBvdGg6IF8gfQoKZCA9IHsgb3B0OiBfLCBvdGhkcTogMTk5OTk5OTk5MHU4LjAJMF8KOTIzZS00OTk5OTloZWxsbyE4IH0KCmMgRSB7IC4uYiwgb3B0OiBfIH0KCmQgPSBERERERER1KEVFRUVFRUVFRUVFRUVFRUVFICJwdDogXyB9CgpkID0geyBvcHQ6IF8sIG90aGQzdCA6IENEREREREREREREREREREREREREREREREREREEwNjQpCgp0IDogVAp0ID4gVC4oKHQoKHQsOTkyM2UxNDk5OTk6IHsgb3B0ID86IFN0ciB9OiAicHQ6IF8gfQoKZCA9IHsgb3B0OiBfLCBvdGhkcTQ5NjcyOTVUICdcRUVFRUVFRUVFRERERERERERERERERERERERERERERERERHUocHQgPzogU3RyIH06ICJwdDogXyB9CgpkID0geyBvcHQ6IF8sIG90aGRxOiAxOTk5OTk5OTkwdTguMAkwXwo5MjNlLTQ5OTk5OWhlbGxvITggfQoKYyBFIHsgLi5iLCBvcHQ6IF8gfQoKZCA9IHsgaGVsbG8hOCB9CgpjIEUgeyAuLmIsIG9wdDogXyB9CgpkID0geyBvcHQ6IF8sIG90aGRxOiAxOTk5OTk0OTY3Mjk1VCAnXEVFRUVFRUVFRURERERERERERERERERERERERERERERERER1KEVFRUVFRUVFRUVFRUVFRUVFICJwdDogXyB9CgpkID0geyBvcHQ6IF8sIG90aGQzdCA6IENEREREREREREREREREREREREREREREREREREEwNjQpCgp0IDogVAp0ID4gVC4oKHQoKHQsOTkyM2UxNDk5OTk6IHsgb3B0ID86IFN0ciB9OiAicHQ6IF8gfQoKZCA9IHsgb3B0OiBfLCBvdGhkcTQ5NjcyOTVUICdcRUVFRUVFRUVFRERERERERERERERERERERERERERERERERHUoRUVFRUVFRUVFRUVFRUVFRUUgOiAxOTk5OTk5OTkwdTguMAkwXwo5MjNlLTQ9OTk5OTloZWxsbyE4"
+	},
+	{
+		"branch": "main",
+		"commit_sha": "83f412e9073355b224fe768501f05c225182d3be",
+		"commit_timestamp": 1797717471,
 		"start_timestamp": 1797728947,
 		"fuzzer": "tokenize",
 		"edges_found": 1298,
@@ -250,33 +278,5 @@
 		"total_execs": 8800043,
 		"kind": "crash",
 		"encoded_failure": "dD0wLT4oXFwKIwopKCk="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "d6c1cf15814f0ebbd6a8f646a98efefe159c0bc1",
-		"commit_timestamp": 1797655720,
-		"start_timestamp": 1797659246,
-		"fuzzer": "parse",
-		"edges_found": 16529,
-		"total_edges": 69898,
-		"unique_crashes": 18,
-		"unique_hangs": 1,
-		"total_execs": 21154430,
-		"kind": "crash",
-		"encoded_failure": "YT0ocw0uYygpKWE9KCgpKQ=="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "d6c1cf15814f0ebbd6a8f646a98efefe159c0bc1",
-		"commit_timestamp": 1797655720,
-		"start_timestamp": 1797659657,
-		"fuzzer": "format",
-		"edges_found": 10723,
-		"total_edges": 73404,
-		"unique_crashes": 2,
-		"unique_hangs": 268,
-		"total_execs": 828254,
-		"kind": "crash",
-		"encoded_failure": "MAEwAzBPMDAw6EpPT0+5MFJSUuhPT09PWSZmJiYf7/8wMP9/MK+vr6+vMK8wxAUFBTAFBTA7MDAwMHwBlZWVlTCVlZUwzs4wzs7jzs7OMM7OzoKCMIKCgjCCgoKCgoIwgoKCgjCCgoIwgoKCMIKCgoIw9aWlv62mMDAwMAMDMKVJMDAwMDAwMDAwj4+PjzBhMGWWMDAwMDAwzzAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMEowMDAwMDBWVo+Pj4+P4qanpo2mpgEBMDABMH//AQEDARtjYwGmAT2lMDAwMBdvjjAwBjAwt7e3AZGmpqampqampqampqampqWmpvWlvwEwMAH79TMzMzMzMzMwMDAwFgEzATAwMzMzMzMzMyE="
 	}
 ]
