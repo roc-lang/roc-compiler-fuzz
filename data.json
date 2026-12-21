@@ -31,6 +31,34 @@
 		"branch": "main",
 		"commit_sha": "153c7c5b3a6bcfd5020a898ac788dfa0dc9fc0eb",
 		"commit_timestamp": 1797833145,
+		"start_timestamp": 1797839085,
+		"fuzzer": "typecheck-debug",
+		"edges_found": 203698,
+		"total_edges": 1324022,
+		"unique_crashes": 86,
+		"unique_hangs": 25,
+		"total_execs": 264496,
+		"kind": "crash",
+		"encoded_failure": "MDAwMggyMBHzML0w8zAwMDAwMjD6MDAwMDAwMDAwMDD/FzAwMDAwMPM="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "153c7c5b3a6bcfd5020a898ac788dfa0dc9fc0eb",
+		"commit_timestamp": 1797833145,
+		"start_timestamp": 1797839085,
+		"fuzzer": "typecheck-debug",
+		"edges_found": 203698,
+		"total_edges": 1324022,
+		"unique_crashes": 86,
+		"unique_hangs": 25,
+		"total_execs": 264496,
+		"kind": "hang",
+		"encoded_failure": "MDAwMjIwMDLz8zAw8zAwMDAwMPPzMPPzMDAwMjAwMjIwMDBEfX0wMDB9MDCg"
+	},
+	{
+		"branch": "main",
+		"commit_sha": "153c7c5b3a6bcfd5020a898ac788dfa0dc9fc0eb",
+		"commit_timestamp": 1797833145,
 		"start_timestamp": 1797836226,
 		"fuzzer": "format-debug",
 		"edges_found": 15588,
@@ -250,33 +278,5 @@
 		"total_execs": 5089095,
 		"kind": "crash",
 		"encoded_failure": "ZT1tYXRjaCAwezA9PjBbXT0+MFsuLiMKYXNdPT4we309PigpfWV4cGVjdAow"
-	},
-	{
-		"branch": "main",
-		"commit_sha": "01b14128e8cae611f51a2ca8d5383b7d5094f1ce",
-		"commit_timestamp": 1797765718,
-		"start_timestamp": 1797778777,
-		"fuzzer": "parse-debug",
-		"edges_found": 19238,
-		"total_edges": 69735,
-		"unique_crashes": 2,
-		"unique_hangs": 211,
-		"total_execs": 4992051,
-		"kind": "crash",
-		"encoded_failure": "cGxhdGZvcm0iInJlcXVpcmVze31leHBvc2VzW11wYWNrYWdlc3t9cHJvdmlkZXN7fXRhcmdldHM6e3M6e3M6WyIifX0="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "01b14128e8cae611f51a2ca8d5383b7d5094f1ce",
-		"commit_timestamp": 1797765718,
-		"start_timestamp": 1797799807,
-		"fuzzer": "format-debug",
-		"edges_found": 15588,
-		"total_edges": 72323,
-		"unique_crashes": 0,
-		"unique_hangs": 207,
-		"total_execs": 417362,
-		"kind": "hang",
-		"encoded_failure": "WRAwMCcnMDAwOjAXFzAwMDAwwTAwMDAwMDDDMMPDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDwzDDMMMww8PDw8Mww8PDw8PDw8PDw8PDMMPDwzDDw8Mww8PDw8PDw8PDwzDDw8PDw8PDw8Mww8PDw8PDwzDDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8Mww8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8LDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww3//w8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDMMPDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8M="
 	}
 ]
