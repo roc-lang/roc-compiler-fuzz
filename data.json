@@ -31,6 +31,20 @@
 		"branch": "main",
 		"commit_sha": "46023c422d62e80c80eca481abedecb04fb20b5b",
 		"commit_timestamp": 1797958140,
+		"start_timestamp": 1797969936,
+		"fuzzer": "format-debug",
+		"edges_found": 16148,
+		"total_edges": 73780,
+		"unique_crashes": 1,
+		"unique_hangs": 284,
+		"total_execs": 360835,
+		"kind": "hang",
+		"encoded_failure": "+/v7G/z7/Pv7wQWjozCjowD/28HBMKOjozAwAAA7Ozs7w8PDw8PDw8PDw8MwMMPDMMPDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDMDAww8PDwzDDw8MwwzDDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8MwwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDwzDDw8PDMMMww8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDMMPDw8PDw8PDwzDDw8PDw8MwwzDDwzDDw8PDw8PDw8PDw8PDMMMww8PDw8PDw8PDMMPDMMPDMMPDMMMwwzDDMMPDw8MwwzDDMMMww8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDwzDDw8PDw8PDw8PDwzDDMMPDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8MwwzDDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDwzDDw8PDwzDDw8PDw8PDwzDDw8PDw8Mww8PDMMPDwzDDw8PDw8PDw8Mww8PDMMPDw8PDw8PDw8Mww8PDw8PDMMPDwzDDMMMwwzDDw8PDw8PDw8PDMMPDwzDDMMPDMMMwwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8MwwzDDMMPDw8PDw8PDw8Mww8PDw8PDMMMww8PDw8PDw8PDw8PDwzDDw8Mww8PDw8PDMDAwqKioqKioqKioqKioqKioqKioqKioqKiow8Mww8PDw8PDw8PDw8PDw8PDMMMww8MwMDAww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDwzAww8PDw8PDw8MwMMPDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDww=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "46023c422d62e80c80eca481abedecb04fb20b5b",
+		"commit_timestamp": 1797958140,
 		"start_timestamp": 1797969142,
 		"fuzzer": "format",
 		"edges_found": 11212,
@@ -264,19 +278,5 @@
 		"total_execs": 22108648,
 		"kind": "crash",
 		"encoded_failure": "eT18fHt7cmV0dXJuIHJldHVybiMKcn19"
-	},
-	{
-		"branch": "main",
-		"commit_sha": "2ab472f4c7a937106785f955291e82f7485b973b",
-		"commit_timestamp": 1797868178,
-		"start_timestamp": 1797877418,
-		"fuzzer": "parse-debug",
-		"edges_found": 19493,
-		"total_edges": 70185,
-		"unique_crashes": 1,
-		"unique_hangs": 1,
-		"total_execs": 6386937,
-		"kind": "crash",
-		"encoded_failure": "cGxhdGZvcm0iInJlcXVpcmVze31leHBvc2VzW11wYWNrYWdlc3t9cHJvdmlkZXN7fXRhcmdldHM6e2lucHV0c19kaXI6IiJ2Ont9aW5wdXRzX2RpcjoiIn0="
 	}
 ]
