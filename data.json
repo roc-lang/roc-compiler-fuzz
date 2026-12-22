@@ -31,6 +31,20 @@
 		"branch": "main",
 		"commit_sha": "3ffea6f82027ac38ed26ae354b5bd644527898db",
 		"commit_timestamp": 1797931912,
+		"start_timestamp": 1797942524,
+		"fuzzer": "format-debug",
+		"edges_found": 16074,
+		"total_edges": 73774,
+		"unique_crashes": 0,
+		"unique_hangs": 282,
+		"total_execs": 362104,
+		"kind": "hang",
+		"encoded_failure": "SoAFo6Ojo6MA/9vBo6Oj7AAwAAAAOzs7Ozs7Ozs7w8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDMMMww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8Mww8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PCw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8M7OzvDw8PDwzDDMDDDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMDDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8MWFhYWFhYWFhYW6AMA/Q=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "3ffea6f82027ac38ed26ae354b5bd644527898db",
+		"commit_timestamp": 1797931912,
 		"start_timestamp": 1797941264,
 		"fuzzer": "format",
 		"edges_found": 11205,
@@ -264,19 +278,5 @@
 		"total_execs": 56086096,
 		"kind": "success",
 		"encoded_failure": ""
-	},
-	{
-		"branch": "main",
-		"commit_sha": "153c7c5b3a6bcfd5020a898ac788dfa0dc9fc0eb",
-		"commit_timestamp": 1797833145,
-		"start_timestamp": 1797834769,
-		"fuzzer": "parse-debug",
-		"edges_found": 19304,
-		"total_edges": 69735,
-		"unique_crashes": 8,
-		"unique_hangs": 1,
-		"total_execs": 9883951,
-		"kind": "crash",
-		"encoded_failure": "YT0oYg0uYygpKWE9KCgpKQ=="
 	}
 ]
