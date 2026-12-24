@@ -17,6 +17,34 @@
 		"branch": "main",
 		"commit_sha": "cc30deb57537736c32522469bf8b13f92388e5d1",
 		"commit_timestamp": 1798137691,
+		"start_timestamp": 1798140405,
+		"fuzzer": "parse-debug",
+		"edges_found": 19481,
+		"total_edges": 70203,
+		"unique_crashes": 4,
+		"unique_hangs": 107,
+		"total_execs": 4970845,
+		"kind": "hang",
+		"encoded_failure": "ZjpJLT4oKWY9fHx7eygpfX1nOkktPlRyeSgpZz18fHt9"
+	},
+	{
+		"branch": "main",
+		"commit_sha": "cc30deb57537736c32522469bf8b13f92388e5d1",
+		"commit_timestamp": 1798137691,
+		"start_timestamp": 1798140405,
+		"fuzzer": "parse-debug",
+		"edges_found": 19481,
+		"total_edges": 70203,
+		"unique_crashes": 4,
+		"unique_hangs": 107,
+		"total_execs": 4970845,
+		"kind": "crash",
+		"encoded_failure": "cGxhdGZvcm0iInJlcXVpcmVze31leHBvc2VzW11wYWNrYWdlc3t9cHJvdmlkZXN7fXRhcmdldHM6e2lucHV0c19kaXI6IiR7eyIifQ=="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "cc30deb57537736c32522469bf8b13f92388e5d1",
+		"commit_timestamp": 1798137691,
 		"start_timestamp": 1798139328,
 		"fuzzer": "tokenize",
 		"edges_found": 1300,
@@ -250,33 +278,5 @@
 		"total_execs": 55046963,
 		"kind": "success",
 		"encoded_failure": ""
-	},
-	{
-		"branch": "main",
-		"commit_sha": "679ee0beaeeb24f2d22c05a714d44d072e585861",
-		"commit_timestamp": 1798035221,
-		"start_timestamp": 1798053784,
-		"fuzzer": "parse",
-		"edges_found": 16815,
-		"total_edges": 70848,
-		"unique_crashes": 22,
-		"unique_hangs": 0,
-		"total_execs": 29687242,
-		"kind": "crash",
-		"encoded_failure": "eT18fHt7cmV0dXJuIHJldHVybiMKYX19"
-	},
-	{
-		"branch": "main",
-		"commit_sha": "679ee0beaeeb24f2d22c05a714d44d072e585861",
-		"commit_timestamp": 1798035221,
-		"start_timestamp": 1798054272,
-		"fuzzer": "parse-debug",
-		"edges_found": 19440,
-		"total_edges": 70192,
-		"unique_crashes": 1,
-		"unique_hangs": 62,
-		"total_execs": 6191226,
-		"kind": "hang",
-		"encoded_failure": "Rm9vQmFyIDo9IHt9LnsKICAgIG15ZnVuYyA6IExpc3QoYSkgLT4gVTY0CiAgICBteWZ1bmMgPSB8bGlzdHwgbGlzdC5sZW4oKQp9CgpzaG9ydGhhbmQgPSBGb29CYXIubXlmdW5jCg=="
 	}
 ]
