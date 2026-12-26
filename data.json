@@ -3,6 +3,20 @@
 		"branch": "main",
 		"commit_sha": "8cff64c7598b1bcd248b0477775ef9309f404f69",
 		"commit_timestamp": 1798254787,
+		"start_timestamp": 1798266905,
+		"fuzzer": "parse",
+		"edges_found": 16155,
+		"total_edges": 72075,
+		"unique_crashes": 2,
+		"unique_hangs": 0,
+		"total_execs": 17318700,
+		"kind": "success",
+		"encoded_failure": ""
+	},
+	{
+		"branch": "main",
+		"commit_sha": "8cff64c7598b1bcd248b0477775ef9309f404f69",
+		"commit_timestamp": 1798254787,
 		"start_timestamp": 1798266550,
 		"fuzzer": "tokenize-debug",
 		"edges_found": 1645,
@@ -264,19 +278,5 @@
 		"total_execs": 838366,
 		"kind": "crash",
 		"encoded_failure": "dXUwlaSVMDAwMDAwlTAwMJXv7+9rMDDvMO/u7u7u7u7u7jAwMDDe9DDeMIAwMDAwMDAwMDAwMDAwMDAwMDAwMDDiMDAwMDAw4uIwMKampqYwMDAwpqYwMDDiMDDP5s/PMNDPpqYwMKbvMO/v7zAwMDAwMKYwMAFkMDAwMDAwMAMBMDAwMDAwMDAwMO4wMDAwMDAwMDAwMDAwMDAwMDAwMDAwMJGm9aW/AQEBkwEBMDABARMBAQEwMDAwMDAwMDABMDAwAQH/MAEwMDABMDAwMDAWAaamsTClvwEBMDAwMDDi4uLi6eLi4uLiMDB7MDAwMDAwbm5ubgEwMDAwMAEB/wE="
-	},
-	{
-		"branch": "main",
-		"commit_sha": "a61b56a9d81ab25ea9df6058ca667c7578c9115e",
-		"commit_timestamp": 1798197877,
-		"start_timestamp": 1798201807,
-		"fuzzer": "format-debug",
-		"edges_found": 16322,
-		"total_edges": 73888,
-		"unique_crashes": 0,
-		"unique_hangs": 315,
-		"total_execs": 346654,
-		"kind": "hang",
-		"encoded_failure": "28HBo6Ojo+wAIMPDw8PDwzDDw8Mww8MwMMPDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDMMPDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8MwMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDwzDDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8M="
 	}
 ]
