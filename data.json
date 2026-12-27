@@ -45,6 +45,20 @@
 		"branch": "main",
 		"commit_sha": "3e03626de14013ebda41b816d5086dcb96b792cd",
 		"commit_timestamp": 1798351196,
+		"start_timestamp": 1798355932,
+		"fuzzer": "format-debug",
+		"edges_found": 16464,
+		"total_edges": 75005,
+		"unique_crashes": 0,
+		"unique_hangs": 373,
+		"total_execs": 373526,
+		"kind": "hang",
+		"encoded_failure": "4eHhADCh4TChoTChoTAwMKEAAAUAMDAAMPv7+/swMHZ2dnZ2dnZ2dnZ2djB2dnZ2dnZ2dnYABQAwoaEwWTAwMDAnMAcw6QEwMDAwMDAwMMPDw8PDOxQUFBQUFBQwMMHBwTADMM/PzzDPzzBZWVkwWTAwADAwOzswMDA7MDsww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8Mww8PDw8MwMMPDw8Mww8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8P6AAD6w8PDw8PDwzDDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8MXFxcXFxcXFxcXFxcXFxcXFxcXF8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PTw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMPDMMPDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8Mww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDwzAww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDMMMww8PDwzAww8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8M="
+	},
+	{
+		"branch": "main",
+		"commit_sha": "3e03626de14013ebda41b816d5086dcb96b792cd",
+		"commit_timestamp": 1798351196,
 		"start_timestamp": 1798353955,
 		"fuzzer": "format",
 		"edges_found": 11499,
@@ -262,20 +276,6 @@
 		"unique_crashes": 0,
 		"unique_hangs": 0,
 		"total_execs": 79406644,
-		"kind": "success",
-		"encoded_failure": ""
-	},
-	{
-		"branch": "main",
-		"commit_sha": "47907ff83bed5534c4b5d560c45f9d931ec541fa",
-		"commit_timestamp": 1798313304,
-		"start_timestamp": 1798316539,
-		"fuzzer": "tokenize",
-		"edges_found": 1283,
-		"total_edges": 24777,
-		"unique_crashes": 0,
-		"unique_hangs": 0,
-		"total_execs": 159881134,
 		"kind": "success",
 		"encoded_failure": ""
 	}
